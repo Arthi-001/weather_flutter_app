@@ -50,9 +50,6 @@ String getDay(String date) {
   return DateFormat('EEEE').format(parsedDate);
 }
 
-
-
-
 @override
 void initState() {
   super.initState();
@@ -76,27 +73,6 @@ void loadLocationWeather() async {
     });
   }
 }
-
-
-String getWeatherIcon(String condition) {
-  switch (condition) {
-    case "Clouds":
-      return "☁";
-    case "Rain":
-      return "🌧";
-    case "Clear":
-      return "☀";
-    case "Snow":
-      return "❄";
-    case "Mist":
-      return "🌫";
-    case "Thunderstorm":
-      return "⛈";
-    default:
-      return "☀";
-  }
-}
-
 
 List<String> cities = [
   "Thiruvananthapuram",
@@ -364,10 +340,7 @@ final isDay = cityWeather?.isDay;
             ),
           ),
                  
-              
-          
-              
-              Positioned(top: size.height * 0.3,
+            Positioned(top: size.height * 0.3,
               left: size.width* 0.25,
                 child: Center(
           child: AnimatedSwitcher(
@@ -382,9 +355,7 @@ final isDay = cityWeather?.isDay;
               ),],),
         ),
 
-    
-    
-   SizedBox(height: size.height*0.1,),
+    SizedBox(height: size.height*0.1,),
    DraggableScrollableSheet(
   initialChildSize: 0.372,
   minChildSize: 0.37,
@@ -405,8 +376,6 @@ final isDay = cityWeather?.isDay;
           controller: scrollController,
           children: [
 
-            
-
             Text(
               cityWeather?.city ??"",
               textAlign: TextAlign.center,
@@ -420,8 +389,7 @@ final isDay = cityWeather?.isDay;
 
             SizedBox(height: size.height * 0.02),
 
-            /// HOURLY LIST
-            SizedBox(
+             SizedBox(
               height: size.height * 0.09,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
@@ -450,8 +418,7 @@ final isDay = cityWeather?.isDay;
 
             SizedBox(height: size.height * 0.07),
 
-            /// TODAY / TOMORROW
-            Row(
+           Row(
               children: [
                 Expanded(
                   child: GestureDetector(
@@ -521,7 +488,6 @@ final isDay = cityWeather?.isDay;
 
             const SizedBox(height: 10),
 
-            /// TITLE
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
@@ -553,7 +519,7 @@ final isDay = cityWeather?.isDay;
               ),
             ),
 
-            /// FORECAST LIST
+            
             ...forecastDays.take(10).map((day) {
               return weatherRow(
                 getDay(day.date),
@@ -569,15 +535,9 @@ final isDay = cityWeather?.isDay;
     );
   },
 ) 
-  ]))
-  ;
-
-         
-   
-        }
-        
-       
-    
+  ])
+  );
+}
 }
 
 

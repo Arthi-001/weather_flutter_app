@@ -5,10 +5,10 @@ class BottomWaveClipper extends CustomClipper<Path> {
   Path getClip(Size size) {
     Path path = Path();
 
-    // Start from top-left
+    
     path.moveTo(0, 40);
 
-    // First curve
+    
     path.quadraticBezierTo(
       size.width * 0.25,
       0,
@@ -16,7 +16,7 @@ class BottomWaveClipper extends CustomClipper<Path> {
       30,
     );
 
-    // Second curve
+    
     path.quadraticBezierTo(
       size.width * 0.75,
       60,
@@ -24,7 +24,7 @@ class BottomWaveClipper extends CustomClipper<Path> {
       20,
     );
 
-    // Complete rectangle
+    
     path.lineTo(size.width, size.height);
     path.lineTo(0, size.height);
     path.close();

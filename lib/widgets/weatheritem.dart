@@ -26,7 +26,7 @@ class weatherItem extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 8),  // 👈 space between time & icon
+          const SizedBox(height: 8),
           icon,
         ],
       ),
